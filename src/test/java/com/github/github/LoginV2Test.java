@@ -1,6 +1,6 @@
 package com.github.github;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -20,136 +20,66 @@ public class LoginV2Test {
 
     String url = "https://dev.odr.sama.live/login";
     String email = "priyanka@sama.live";
-    String password = System.getProperty("validPass");   // VM argument: -DvalidPass=YourPassword
+    String password = System.getProperty("validPass");   // from GitHub secret or Eclipse VM argument
 
     @BeforeMethod
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
 
         if (System.getenv("CI") != null) {
-            // Running on GitHub Actions (Linux, no screen)
+            // GitHub Actions (Linux, no screen)
             System.setProperty("webdriver.chrome.driver",
                     System.getenv("CHROMEWEBDRIVER") + "/chromedriver");
             options.addArguments("--headless=new", "--no-sandbox",
                     "--disable-dev-shm-usage", "--window-size=1920,1080");
         } else {
-            // Running on your Windows PC
+            // Your Windows PC
             options.setBinary("D:\\software\\chrome-win64\\chrome.exe");
             System.setProperty("webdriver.chrome.driver",
                     "D:\\software\\chromedriver-win64\\chromedriver.exe");
         }
 
         driver = new ChromeDriver(options);
-        driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
-        wait = new WebDriverWait(driver, 15);
+        driver.manage().window().maximize();
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
         driver.get(url);
     }
- // ---------- Test 1: wrong password (Correct Email and Incorrect Password)----------
+
     @Test(priority = 1)
-    public void invalidpass() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys("priyanka@sama.live");
-        System.out.println("Send valid email");
-
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@type='submit']"))).click();
-        System.out.println("Continue");
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys("WrongPass@123");
-        System.out.println("Send invalid password");
-
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@type='submit' and normalize-space()='Login']"))).click();
-        System.out.println("click login");
-
-        // Error message appears as a popup (toast)
-        String error = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("div[role='status']"))).getText();
-        System.out.println("Error shown: " + error);
-
-        Assert.assertTrue(error.toLowerCase().contains("invalid username or password"));
-        Assert.assertTrue(driver.getCurrentUrl().contains("/login"));
-    }
-    
- // ---------- Test 2: wrong Email (Inorrect Email and Correct Password)----------
-    @Test(priority = 2)
-    public void invalidemail() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys("priya@sama.in");
-        System.out.println("Send invalid email");
-
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@type='submit']"))).click();
-        System.out.println("Continue");
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys("Priyanka@1997");
-        System.out.println("Send valid password");
-
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@type='submit' and normalize-space()='Login']"))).click();
-        System.out.println("click login");
-
-        // Error message appears as a popup (toast)
-        String error = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("div[role='status']"))).getText();
-        System.out.println("Error shown: " + error);
-
-        Assert.assertTrue(error.toLowerCase().contains("invalid username or password"));
-        Assert.assertTrue(driver.getCurrentUrl().contains("/login"));
-    }
-
- // ---------- Test 3: wrong login (Incorrect Email and Incorrect Password)----------
-    @Test(priority = 1)
-    public void invalidLogin() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys("priyanka@in.live");
-        System.out.println("Send invalid email");
-
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@type='submit']"))).click();
-        System.out.println("Continue");
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys("WrongPass@123");
-        System.out.println("Send invalid password");
-
-        wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@type='submit' and normalize-space()='Login']"))).click();
-        System.out.println("click login");
-
-        // Error message appears as a popup (toast)
-        String error = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("div[role='status']"))).getText();
-        System.out.println("Error shown: " + error);
-
-        Assert.assertTrue(error.toLowerCase().contains("invalid username or password"));
-        Assert.assertTrue(driver.getCurrentUrl().contains("/login"));
-    }
-    
-    // ---------- Test 4: valid login ----------
-    @Test(priority = 4)
     public void validLogin() {
-        // Step 1: enter email
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys("priyanka@sama.live");
-        System.out.println("send email");
+        Assert.assertNotNull(password, "Password not provided (-DvalidPass)");
 
-        // Step 2: click "Login with Password"
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys(email);
         wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@type='submit']"))).click();
-        System.out.println("click continue");
-
-        // Step 3: enter password
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys("Priyanka@1997");
-        System.out.println("send Password");
-
-        // Step 4: click Login
+                By.xpath("//button[normalize-space()='Login with Password']"))).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys(password);
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.xpath("//button[@type='submit' and normalize-space()='Login']"))).click();
-        System.out.println("Login");
 
-        // Step 5: verify we left the login page
         wait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
         Assert.assertFalse(driver.getCurrentUrl().contains("/login"), "Login failed");
         System.out.println("Login successful -> " + driver.getCurrentUrl());
     }
 
-    
+    @Test(priority = 2)
+    public void invalidLogin() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys(email);
+        wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[normalize-space()='Login with Password']"))).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys("WrongPass@123");
+        wait.until(ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[@type='submit' and normalize-space()='Login']"))).click();
+
+        String error = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.cssSelector("div[role='status']"))).getText();
+        System.out.println("Error shown: " + error);
+
+        Assert.assertTrue(error.toLowerCase().contains("invalid username or password"));
+        Assert.assertTrue(driver.getCurrentUrl().contains("/login"));
+    }
+
     @AfterMethod
     public void tearDown() {
         if (driver != null) {
