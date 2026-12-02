@@ -26,17 +26,24 @@ public class LoginV2Test {
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
 
-        options.setBinary("D:\\software\\chrome-win64\\chrome.exe");
-        System.setProperty("webdriver.chrome.driver", "D:\\\\software\\\\chromedriver-win64\\\\chromedriver.exe");
+        if (System.getenv("CI") != null) {
+            // Running on GitHub Actions (Linux, no screen)
+            System.setProperty("webdriver.chrome.driver",
+                    System.getenv("CHROMEWEBDRIVER") + "/chromedriver");
+            options.addArguments("--headless=new", "--no-sandbox",
+                    "--disable-dev-shm-usage", "--window-size=1920,1080");
+        } else {
+            // Running on your Windows PC
+            options.setBinary("D:\\software\\chrome-win64\\chrome.exe");
+            System.setProperty("webdriver.chrome.driver",
+                    "D:\\software\\chromedriver-win64\\chromedriver.exe");
+        }
 
         driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
         driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, 15);
-
         driver.get(url);
     }
-
  // ---------- Test 1: wrong password (Correct Email and Incorrect Password)----------
     @Test(priority = 1)
     public void invalidpass() {
