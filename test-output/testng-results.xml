@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results skipped="0" failed="0" total="4" passed="4">
+  <reporter-output>
+  </reporter-output>
+  <suite name="Default suite" duration-ms="39944" started-at="2026-12-02T10:49:11Z" finished-at="2026-12-02T10:49:51Z">
+    <groups>
+    </groups>
+    <test name="Default test" duration-ms="39944" started-at="2026-12-02T10:49:11Z" finished-at="2026-12-02T10:49:51Z">
+      <class name="com.github.github.LoginV2Test">
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="6102" started-at="2026-12-02T16:19:11Z" finished-at="2026-12-02T16:19:17Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method status="PASS" signature="invalidLogin()[pri:1, instance:com.github.github.LoginV2Test@3cb5cdba]" name="invalidLogin" duration-ms="4075" started-at="2026-12-02T16:19:17Z" finished-at="2026-12-02T16:19:21Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidLogin -->
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="2651" started-at="2026-12-02T16:19:21Z" finished-at="2026-12-02T16:19:24Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="4076" started-at="2026-12-02T16:19:24Z" finished-at="2026-12-02T16:19:28Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method status="PASS" signature="invalidpass()[pri:1, instance:com.github.github.LoginV2Test@3cb5cdba]" name="invalidpass" duration-ms="3739" started-at="2026-12-02T16:19:28Z" finished-at="2026-12-02T16:19:32Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidpass -->
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="1181" started-at="2026-12-02T16:19:32Z" finished-at="2026-12-02T16:19:33Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="4070" started-at="2026-12-02T16:19:33Z" finished-at="2026-12-02T16:19:37Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method status="PASS" signature="invalidemail()[pri:2, instance:com.github.github.LoginV2Test@3cb5cdba]" name="invalidemail" duration-ms="3344" started-at="2026-12-02T16:19:37Z" finished-at="2026-12-02T16:19:41Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidemail -->
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="1444" started-at="2026-12-02T16:19:41Z" finished-at="2026-12-02T16:19:42Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="4117" started-at="2026-12-02T16:19:42Z" finished-at="2026-12-02T16:19:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method status="PASS" signature="validLogin()[pri:2, instance:com.github.github.LoginV2Test@3cb5cdba]" name="validLogin" duration-ms="3536" started-at="2026-12-02T16:19:46Z" finished-at="2026-12-02T16:19:50Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validLogin -->
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="1586" started-at="2026-12-02T16:19:50Z" finished-at="2026-12-02T16:19:51Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.github.github.LoginV2Test -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
