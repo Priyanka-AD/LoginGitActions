@@ -1,57 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results skipped="0" failed="0" total="4" passed="4">
+<testng-results skipped="0" failed="1" total="4" passed="3">
   <reporter-output>
   </reporter-output>
-  <suite name="Default suite" duration-ms="24088" started-at="2026-12-02T12:10:44Z" finished-at="2026-12-02T12:11:08Z">
+  <suite name="Default suite" duration-ms="39657" started-at="2026-12-03T04:59:02Z" finished-at="2026-12-03T04:59:41Z">
     <groups>
     </groups>
-    <test name="Default test" duration-ms="24088" started-at="2026-12-02T12:10:44Z" finished-at="2026-12-02T12:11:08Z">
+    <test name="Default test" duration-ms="39657" started-at="2026-12-03T04:59:02Z" finished-at="2026-12-03T04:59:41Z">
       <class name="com.github.github.LoginV2Test">
-        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="3586" started-at="2026-12-02T17:40:44Z" finished-at="2026-12-02T17:40:48Z">
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="setUp" is-config="true" duration-ms="7743" started-at="2026-12-03T10:29:02Z" finished-at="2026-12-03T10:29:10Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method status="PASS" signature="invalidLogin()[pri:1, instance:com.github.github.LoginV2Test@3cb5cdba]" name="invalidLogin" duration-ms="1906" started-at="2026-12-02T17:40:48Z" finished-at="2026-12-02T17:40:50Z">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- invalidLogin -->
-        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="1280" started-at="2026-12-02T17:40:50Z" finished-at="2026-12-02T17:40:51Z">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="2730" started-at="2026-12-02T17:40:51Z" finished-at="2026-12-02T17:40:54Z">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method status="PASS" signature="invalidpass()[pri:1, instance:com.github.github.LoginV2Test@3cb5cdba]" name="invalidpass" duration-ms="1765" started-at="2026-12-02T17:40:54Z" finished-at="2026-12-02T17:40:55Z">
+        <test-method status="PASS" signature="invalidpass()[pri:1, instance:com.github.github.LoginV2Test@17c68925]" name="invalidpass" duration-ms="4182" started-at="2026-12-03T10:29:10Z" finished-at="2026-12-03T10:29:14Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- invalidpass -->
-        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="1094" started-at="2026-12-02T17:40:55Z" finished-at="2026-12-02T17:40:56Z">
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="tearDown" is-config="true" duration-ms="1342" started-at="2026-12-03T10:29:14Z" finished-at="2026-12-03T10:29:15Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="2146" started-at="2026-12-02T17:40:56Z" finished-at="2026-12-02T17:40:59Z">
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="setUp" is-config="true" duration-ms="3799" started-at="2026-12-03T10:29:15Z" finished-at="2026-12-03T10:29:19Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method status="PASS" signature="invalidemail()[pri:2, instance:com.github.github.LoginV2Test@3cb5cdba]" name="invalidemail" duration-ms="2887" started-at="2026-12-02T17:40:59Z" finished-at="2026-12-02T17:41:01Z">
+        <test-method status="PASS" signature="invalidemail()[pri:2, instance:com.github.github.LoginV2Test@17c68925]" name="invalidemail" duration-ms="4695" started-at="2026-12-03T10:29:19Z" finished-at="2026-12-03T10:29:24Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- invalidemail -->
-        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="1013" started-at="2026-12-02T17:41:01Z" finished-at="2026-12-02T17:41:02Z">
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="tearDown" is-config="true" duration-ms="1415" started-at="2026-12-03T10:29:24Z" finished-at="2026-12-03T10:29:25Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="setUp" is-config="true" duration-ms="1571" started-at="2026-12-02T17:41:02Z" finished-at="2026-12-02T17:41:04Z">
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="setUp" is-config="true" duration-ms="4382" started-at="2026-12-03T10:29:25Z" finished-at="2026-12-03T10:29:29Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method status="PASS" signature="validLogin()[pri:4, instance:com.github.github.LoginV2Test@3cb5cdba]" name="validLogin" duration-ms="3033" started-at="2026-12-02T17:41:04Z" finished-at="2026-12-02T17:41:07Z">
+        <test-method status="PASS" signature="invalidLogin()[pri:3, instance:com.github.github.LoginV2Test@17c68925]" name="invalidLogin" duration-ms="4531" started-at="2026-12-03T10:29:29Z" finished-at="2026-12-03T10:29:34Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidLogin -->
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="tearDown" is-config="true" duration-ms="1471" started-at="2026-12-03T10:29:34Z" finished-at="2026-12-03T10:29:35Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="setUp" is-config="true" duration-ms="1881" started-at="2026-12-03T10:29:35Z" finished-at="2026-12-03T10:29:37Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method status="FAIL" signature="validLogin()[pri:4, instance:com.github.github.LoginV2Test@17c68925]" name="validLogin" duration-ms="2871" started-at="2026-12-03T10:29:37Z" finished-at="2026-12-03T10:29:40Z">
+          <exception class="java.lang.IllegalArgumentException">
+            <message>
+              <![CDATA[Keys to send should be a not null CharSequence]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.IllegalArgumentException: Keys to send should be a not null CharSequence
+	at org.openqa.selenium.remote.RemoteWebElement.sendKeys(RemoteWebElement.java:97)
+	at com.github.github.LoginV2Test.validLogin(LoginV2Test.java:138)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:86)
+	at org.testng.internal.Invoker.invokeMethod(Invoker.java:645)
+	at org.testng.internal.Invoker.invokeTestMethod(Invoker.java:822)
+	at org.testng.internal.Invoker.invokeTestMethods(Invoker.java:1130)
+	at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:129)
+	at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:112)
+	at org.testng.TestRunner.privateRun(TestRunner.java:782)
+	at org.testng.TestRunner.run(TestRunner.java:632)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:366)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:361)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:319)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:268)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:86)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1244)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1169)
+	at org.testng.TestNG.run(TestNG.java:1064)
+	at org.testng.remote.RemoteTestNG.run(RemoteTestNG.java:113)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:206)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:177)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.IllegalArgumentException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- validLogin -->
-        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@3cb5cdba]" name="tearDown" is-config="true" duration-ms="1074" started-at="2026-12-02T17:41:07Z" finished-at="2026-12-02T17:41:08Z">
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.github.github.LoginV2Test@17c68925]" name="tearDown" is-config="true" duration-ms="1312" started-at="2026-12-03T10:29:40Z" finished-at="2026-12-03T10:29:41Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
