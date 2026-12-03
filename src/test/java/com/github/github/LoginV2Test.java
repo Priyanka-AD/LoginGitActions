@@ -159,7 +159,7 @@ public class LoginV2Test {
         System.out.println("click Login with Password");
 
         // Step 3: enter password
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys("Priyanka@1997");
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password"))).sendKeys(password);
         System.out.println("Send valid password");
 
         wait.until(ExpectedConditions.elementToBeClickable(
