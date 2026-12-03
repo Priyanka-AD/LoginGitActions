@@ -6,15 +6,4 @@
       <class name="com.github.github.LoginV2Test"/>
     </classes>
   </test> <!-- Default test -->
-  <test name="Default test(failed)">
-    <classes>
-      <class name="com.github.github.LoginV2Test">
-        <methods>
-          <include name="validLogin"/>
-          <include name="tearDown"/>
-          <include name="setUp"/>
-        </methods>
-      </class> <!-- com.github.github.LoginV2Test -->
-    </classes>
-  </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
