@@ -16,6 +16,8 @@ import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.ElementNotInteractableException;
 
 public class LoginV2Test {
 
@@ -172,17 +174,23 @@ public class LoginV2Test {
     public void continueDisabledWhenEmailEmpty() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(usernameInput));
         WebElement continueBtn = driver.findElement(By.xpath("//button[@data-variant='glass']"));
-        continueBtn.click();
 
         System.out.println("Continue enabled (empty email): " + continueBtn.isEnabled());
+try
+{
         Assert.assertFalse(isButtonEnabled(continueBtn), "Continue should be disabled when email is empty");
-
+        continueBtn.click();
+} catch ( ElementNotInteractableException e) {
+    System.out.println("Click blocked as expected: " + e.getClass().getSimpleName());
+}
         // Type an email -> button should become enabled
         type(usernameInput, email);
         System.out.println("Continue enabled (after typing email): " + driver.findElement(continueButton).isEnabled());
         Assert.assertTrue(isButtonEnabled(driver.findElement(continueButton)),
                 "Continue should be enabled after entering email");
     }
+    
+    
 
     // ---------- Test 6: Login button disabled when password is empty ----------   // NEW
     @Test(priority = 6)
@@ -293,7 +301,14 @@ public class LoginV2Test {
     // ---------- Test 13: Create one link ----------   // NEW
     @Test(priority = 13)
     public void createAccountLink() {
-        click(createAccountLink);
+        // Keep trying the click for up to 10 seconds while the link is still sliding in
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .ignoring(ElementClickInterceptedException.class)
+                .until(d -> {
+                    d.findElement(createAccountLink).click();
+                    return true;
+                });
+//        click(createAccountLink);
         System.out.println("Click Create one");
 
         wait.until(ExpectedConditions.urlContains("/create-account"));

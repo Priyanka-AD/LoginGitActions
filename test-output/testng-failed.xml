@@ -6,4 +6,24 @@
       <class name="com.github.github.LoginV2Test"/>
     </classes>
   </test> <!-- Default test -->
+  <test name="Default test(failed)">
+    <classes>
+      <class name="com.github.github.LoginV2Test">
+        <methods>
+          <include name="loginDisabledWhenPasswordEmpty"/>
+          <include name="validLogin"/>
+          <include name="tearDown"/>
+          <include name="backArrow"/>
+          <include name="loginWithMobile"/>
+          <include name="otpScreen"/>
+          <include name="setUp"/>
+          <include name="enterKeySubmits"/>
+          <include name="wrongOtp"/>
+          <include name="continueDisabledWhenEmailEmpty"/>
+          <include name="createAccountLink"/>
+          <include name="passwordIsMasked"/>
+        </methods>
+      </class> <!-- com.github.github.LoginV2Test -->
+    </classes>
+  </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
